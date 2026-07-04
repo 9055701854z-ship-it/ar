@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ваш Денежный Архетип - Ирина Андрунь</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --slate: #2A3441;
+            --silver: #A8B6C8;
+            --white: #FFFFFF;
+            --steel: #707A8B;
+            --bg-light: #F7F8FA; 
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-light);
+            color: var(--slate);
+            font-family: 'IBM Plex Sans', sans-serif;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            background-color: var(--white);
+            box-shadow: 0 10px 30px rgba(42, 52, 65, 0.05);
+            border-radius: 12px;
+            margin-top: 40px;
+            margin-bottom: 40px;
+        }
+        h1, h2, h3 {
+            font-family: 'Libre Baskerville', serif;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+        h1 {
+            font-size: 2.2rem;
+            text-align: center;
+            color: var(--slate);
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            text-align: center;
+            color: var(--steel);
+            font-weight: 300;
+            font-size: 1rem;
+            margin-bottom: 30px;
+        }
+        
+        /* Блок знакомства (без фото) */
+        .intro-block {
+            margin-bottom: 40px;
+            background: var(--bg-light);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid rgba(168, 182, 200, 0.3);
+        }
+        .intro-text p {
+            margin: 0 0 10px 0;
+            font-size: 0.95rem;
+            color: var(--slate);
+        }
+        .intro-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Калькулятор */
+        .calculator-box {
+            background: var(--white);
+            border: 1px solid var(--silver);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .calculator-box label {
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 600;
+            color: var(--slate);
+        }
+        .input-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        input[type="text"] {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 15px;
+            border: 1px solid var(--silver);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'IBM Plex Sans', sans-serif;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        input[type="text"]:focus {
+            border-color: var(--slate);
+        }
+        button {
+            background-color: var(--slate);
+            color: var(--white);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            font-family: 'IBM Plex Sans', sans-serif;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+        button:hover {
+            background-color: #1f2630;
+        }
+        button:active {
+            transform: scale(0.98);
+        }
+
+        /* Результат */
+        .result-block {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            border-top: 2px solid var(--silver);
+            border-bottom: 2px solid var(--silver);
+            background: rgba(168, 182, 200, 0.05);
+            border-radius: 12px;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .result-title {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.8rem;
+            color: var(--slate);
+            margin-bottom: 0px;
+            text-align: center;
+        }
+        .result-arch {
+            text-align: center;
+            color: var(--steel);
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        .result-grid {
+            display: grid;
+            gap: 15px;
+        }
+        .result-item h4 {
+            margin: 0 0 5px 0;
+            color: var(--slate);
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.1rem;
+        }
+        .result-item p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: #444;
+        }
+        .result-item strong {
+            color: var(--slate);
+        }
+
+        /* Блок PDF */
+        .pdf-block {
+            margin-top: 40px;
+            background: var(--slate);
+            color: var(--white);
+            padding: 30px 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .pdf-block h3 {
+            color: var(--white);
+            margin-top: 0;
+            font-size: 1.6rem;
+        }
+        .pdf-block p {
+            font-weight: 300;
+            color: #d1d6de;
+            max-width: 500px;
+            margin: 0 auto 20px auto;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--white);
+            color: var(--white);
+            display: inline-block;
+            margin-top: 10px;
+        }
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--slate);
+        }
+        .btn-pay {
+            background: var(--white);
+            color: var(--slate);
+            display: inline-block;
+            margin-top: 10px;
+            text-decoration: none;
+            padding: 12px 35px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        .btn-pay:hover {
+            background: var(--silver);
+        }
+        .sample-link {
+            margin-top: 15px;
+            display: block;
+            color: var(--silver);
+            text-decoration: underline;
+            font-size: 0.9rem;
+        }
+
+        /* Социальные сети */
+        .social-block {
+            margin-top: 40px;
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(168, 182, 200, 0.4);
+        }
+        .social-block h3 {
+            font-size: 1.3rem;
+            color: var(--slate);
+            margin-bottom: 10px;
+        }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+        .social-btn {
+            display: inline-block;
+            background: var(--bg-light);
+            color: var(--slate);
+            border: 1px solid var(--silver);
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        .social-btn:hover {
+            background: var(--slate);
+            color: var(--white);
+            border-color: var(--slate);
+        }
+        .footer-note {
+            margin-top: 30px;
+            font-size: 0.85rem;
+            color: var(--steel);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Заголовок -->
+    <h1>Ваш Денежный Архетип</h1>
+    <div class="subtitle">Честная нумерология для вашего финансового состояния</div>
+
+    <!-- Блок знакомства (без фото) -->
+    <div class="intro-block">
+        <div class="intro-text">
+            <p><strong>Меня зовут Ирина Андрунь.</strong> Я финансовый нумеролог и трансформационный ментор.</p>
+                        <p><em>Введи свою дату рождения ниже — узнай свой денежный архетип, который заложен в тебе с рождения.</em></p>
+        </div>
+    </div>
+
+    <!-- Калькулятор -->
+    <div class="calculator-box">
+        <label for="birthdate">Введите вашу дату рождения (ДД.ММ.ГГГГ):</label>
+        <div class="input-group">
+            <input type="text" id="birthdate" placeholder="26.01.1986" value="26.01.1986">
+            <button onclick="calculateArchetype()">Узнать мой архетип</button>
+        </div>
+    </div>
+
+    <!-- Результат -->
+    <div class="result-block" id="resultBlock">
+        <!-- Динамически заполняется через JS -->
+    </div>
+
+    <!-- Блок PDF за 888 рублей -->
+    <div class="pdf-block">
+        <h3>Хотите получить точную стратегию под вашу ситуацию?</h3>
+        <p>Готовое решение: PDF-гайд <strong>«Формула твоего изобилия»</strong> за 888 рублей. 
+        <a href="https://t.me/specysloviya/10" target="_blank" class="sample-link">Посмотреть образец</a>
+    </div>
+
+    <!-- Блок Соцсетей -->
+    <div class="social-block">
+        <h3>Помните: ваш денежный код — это не приговор, а инструмент</h3>
+        <p style="color: var(--steel);">Присоединяйтесь к моему сообществу женщин, которые строят свою счастливую жизнь.</p>
+        <div class="social-links">
+            <a href="https://vk.ru/irina.andrun" target="_blank" class="social-btn">ВКонтакте</a>
+            <a href="https://t.me/nastavnikirina" target="_blank" class="social-btn">Telegram-канал</a>
+        </div>
+        <div class="footer-note">Ирина Андрунь © 2026 · Ресурсный наставник</div>
+    </div>
+</div>
+
+<script>
+    // БАЗА ДАННЫХ АРХЕТИПОВ (Доброжелательный, профессиональный тон. Подводит к покупке консультации или гида)
+    const archetypes = {
+        1: {
+            title: "Число 1 — Лидер Потока",
+            gift: "Ваша уникальная суперсила — в инициативе. Вы способны открывать новые денежные каналы там, где другие видят только преграды. Ваша энергия — это старт, который запускает движение.",
+            growth: "Вы привыкли полагаться только на себя, и это часто мешает деньгам приходить быстрее. Довериться напарникам, делегировать задачи — ваш следующий шаг к масштабированию.",
+            ritual: "Утренняя привычка «3 финансовые цели». Каждое утро записывайте, что вы хотите получить в денежном плане сегодня, и позвольте миру помочь вам это реализовать.",
+            task: "Ваш вызов на этот год — перестать быть «одним солдатом в поле» и создать партнерство или команду для запуска нового проекта."
+        },
+        2: {
+            title: "Число 2 — Дипломат Изобилия",
+            gift: "Ваш талант — в умении договариваться и слышать других. Вы легко находите точки соприкосновения и создаете выгодные партнёрства, где выигрывают обе стороны.",
+            growth: "Чтобы избежать конфликтов, вы часто занижаете свою стоимость, соглашаясь на меньшее. Вспомните: вам платят не за улыбку, а за вашу уникальную ценность и экспертизу.",
+            ritual: "В конце каждого дня благодарите деньги, которые пришли к вам сегодня. Даже малая сумма, принятая с благодарностью, открывает шлюз для больших потоков.",
+            task: "В этом году ваша главная задача — повысить чек на своих услугах и смело озвучивать достойную стоимость работы."
+        },
+        3: {
+            title: "Число 3 — Творческая Муза",
+            gift: "Деньги любят вас за вашу лёгкость, эмпатию и творческий подход. Вы притягиваете ресурсы через вдохновение, радость и умение самовыражаться.",
+            growth: "Ваш враг — разбросанность. В погоне за новыми идеями вы часто бросаете начатое на полпути. Сфокусируйтесь на одной, самой горячей задаче, и она принесет вам плоды.",
+            ritual: "Визуализируйте ваш финансовый успех. Создайте «денежный коллаж» ваших желаний и повесьте на видное место — это программирует ваше подсознание на изобилие.",
+            task: "Ваша задача на текущий год — не распыляться, а довести до конца один проект и успешно его монетизировать."
+        },
+        4: {
+            title: "Число 4 — Строитель Фундамента",
+            gift: "Ваш дар — в системности, терпении и колоссальной выдержке. Вы как никто умеете создавать надежный финансовый фундамент, который не рушится в кризис.",
+            growth: "Честно признайтесь себе: страх экспериментов и рисков часто мешает вам увидеть новые возможности. Добавьте 10-15% вашего бюджета на «смелые инвестиции» в себя или новое дело.",
+            ritual: "Раз в неделю проводите ревизию расходов. Четкий учет дисциплинирует и мгновенно показывает, откуда утекают деньги.",
+            task: "В этом году запишитесь на обучение, которое кардинально изменит вашу профессиональную сферу — это окупится сторицей."
+        },
+        5: {
+            title: "Число 5 — Свободный Странник",
+            gift: "Деньги приходят к вам через перемены, нестандартные связи и расширение границ. Вы магнитом притягиваете удачные возможности благодаря своей гибкости.",
+            growth: "Вам быстро надоедает рутина. Найдите способ монетизировать вашу любовь к переменам (например, запустите курсы для путешественников или бизнес в новой локации).",
+            ritual: "Практикуйте «финансовый детокс». Раз в месяц выбрасывайте старые чеки, очищайте кошелек и пространство от всего, что мешает новому потоку.",
+            task: "Выйдите за рамки привычного — посетите мероприятие в совершенно незнакомой для вас сфере. Там вас ждет ключевая финансовая встреча."
+        },
+        6: {
+            title: "Число 6 — Хранительница Очага",
+            gift: "Ваши деньги — это отражение вашей заботы, тепла и внимания к людям. Клиенты приходят к вам за уютом, пониманием и безопасностью, щедро платя за это.",
+            growth: "Вы часто работаете «за идею» и забываете выставлять счёт за свои услуги. Учитесь ценить свое внимание и время как самый ценный ресурс.",
+            ritual: "Создайте эстетику рабочего места. Ваше пространство транслирует статус. Красивая ручка, блокнот, порядок на столе — и ваш чек автоматически вырастает.",
+            task: "Ваш вызов на этот год — запустить платный клуб или наставничество. Ваша забота, упакованная в продукт, принесет вам достойные деньги."
+        },
+        7: {
+            title: "Число 7 — Мудрый Аналитик",
+            gift: "Вы наделены даром глубокой аналитики. Вы видите суть вещей и можете просчитать финансовый успех там, где остальные видят хаос и риски.",
+            growth: "Ваш перфекционизм и привычка долго анализировать часто мешают действовать. Идеальный момент не наступит. Начинайте, даже если страшно.",
+            ritual: "Каждый вечер записывайте одну идею для монетизации и сразу же делайте первый маленький шаг к ее реализации.",
+            task: "Ваша задача — создать базу знаний (телеграм-канал, гайд или чек-лист) и продавать свои аналитические навыки как консультационный продукт."
+        },
+        8: {
+            title: "Число 8 — Мастер Ресурсов",
+            gift: "Вы рождены для управления крупными потоками. Деньги любят вас, потому что вы умеете с ними обращаться по-хозяйски, уверенно и зрело.",
+            growth: "Контроль и жадность (даже в малом) могут заблокировать ваш денежный канал. Позвольте деньгам циркулировать, а не лежать мертвым грузом.",
+            ritual: "Введите правило «1%». Каждый месяц отдавайте 1% от дохода на благотворительность или благодарность. Это раскручивает маховик изобилия.",
+            task: "В этом году ваша задача — поднять стоимость ваших услуг в 2 раза. Вы уже переросли свой текущий ценник, позвольте себе это."
+        },
+        9: {
+            title: "Число 9 — Духовный Меценат",
+            gift: "Деньги приходят к вам как благодарность за то, что вы отдаете миру вдохновение и мудрость. Вы финансовый наставник для других.",
+            growth: "Вы часто стесняетесь зарабатывать на своих духовных или просветительских проектах, считая это «некрасивым». Отделите коммерцию от служения — оба этих пространства имеют право на существование.",
+            ritual: "Благодарите за каждую полученную копейку, мысленно отправляя ее в круговорот энергии изобилия.",
+            task: "Запустите свой масштабный благотворительный или обучающий проект, но обязательно предусмотрите в нем оплату для себя."
+        },
+        11: {
+            title: "Мастер-число 11 — Провидец",
+            gift: "Ваша глубинная интуиция — ваш главный финансовый инструмент. Вы чувствуете «запах» денег и способны предвидеть тренды и выгодные сделки.",
+            growth: "Эмоциональные качели и страх своей же мощи мешают вам брать достойные суммы. Доверяйте своему внутреннему голосу: он никогда не ошибается.",
+            ritual: "Ежедневная 5-минутная медитация на свет и деньги. Визуализируйте поток золотого света, проходящий через ваше тело и создающий изобилие.",
+            task: "Откройте свой авторский блог, где вы будете делиться глубинными инсайтами и прогнозами — это станет вашим главным финансовым инструментом."
+        },
+        22: {
+            title: "Мастер-число 22 — Глобальный Созидатель",
+            gift: "Вы способны воплощать в реальность масштабные идеи, которые другим кажутся фантастикой. Ваша миссия — создавать системы, которые меняют жизни и приносят большие деньги.",
+            growth: "Синдром самозванца — ваш главный враг. Вы не верите, что способны на глобальное, хотя именно это заложено в вашем коде. Осознайте свою силу.",
+            ritual: "Запишите свои цели на 10 лет вперед. Облеките их в текст, создайте «дорожную карту» своей империи — визуализация материализует ваши планы.",
+            task: "Ваш вызов на этот год — запустить свою первую онлайн-школу или крупное комьюнити, где вы будете главным наставником."
+        },
+        33: {
+            title: "Мастер-число 33 — Хранительница Потока",
+            gift: "Вы не гоняетесь за деньгами, они приходят к вам через служение, эстетику и глубочайшую эмпатию. Вы — природный наставник. Вы способны создавать деньги не хаотично, а через выстраивание долгосрочных, честных систем. Клиенты чувствуют это и платят вам за безусловное доверие и прозрачность.",
+            growth: "Вы часто работаете «в ущерб себе» и стесняетесь называть достойную цену. Ваша точка роста — научиться смело отстаивать стоимость вашего времени, глубины и экспертизы. Вы — премиум-эксперт.",
+            ritual: "Создавайте визуальную красоту вокруг себя. Входя в состояние «Императрицы» через бытовой комфорт и эстетику своего пространства, вы открываете портал для по-настоящему крупных денег.",
+            task: "Масштабируйте свою экспертизу через групповые форматы и авторские гайды (например, PDF «Формула твоего изобилия»). Доверие, которое вы вызываете — ваш самый дорогой актив."
+        }
+    };
+
+    // Логика расчета
+    function calculateArchetype() {
+        const input = document.getElementById('birthdate').value;
+        const parts = input.split('.');
+        if (parts.length !== 3 || parts[0].length !== 2 || parts[1].length !== 2 || parts[2].length !== 4) {
+            alert("Пожалуйста, введите дату в формате ДД.ММ.ГГГГ, например, 26.01.1986");
+            return;
+        }
+
+        const day = parseInt(parts[0]);
+        const month = parseInt(parts[1]);
+        const year = parseInt(parts[2]);
+
+        if (isNaN(day) || isNaN(month) || isNaN(year)) {
+            alert("Пожалуйста, введите корректные числа.");
+            return;
+        }
+
+        function sumDigits(num) {
+            let s = 0;
+            while (num) {
+                s += num % 10;
+                num = Math.floor(num / 10);
+            }
+            return s;
+        }
+
+        let sDay = sumDigits(day);
+        let sMonth = sumDigits(month);
+        let sYear = sumDigits(year);
+
+        let total = sDay + sMonth + sYear;
+
+        let finalNum = total;
+        if (total !== 11 && total !== 22 && total !== 33) {
+            while (total > 9) {
+                total = sumDigits(total);
+            }
+            finalNum = total;
+        }
+
+        const resultBlock = document.getElementById('resultBlock');
+        const data = archetypes[finalNum];
+
+        if (data) {
+            resultBlock.style.display = 'block';
+            resultBlock.innerHTML = `
+                <div class="result-title">Ваш Код Изобилия: ${finalNum}</div>
+                <div class="result-arch">Ваш Денежный Архетип: «${data.title}»</div>
+                <div class="result-grid">
+                    <div class="result-item">
+                        <h4>Ваш главный денежный дар:</h4>
+                        <p>${data.gift}</p>
+                    </div>
+                    <div class="result-item">
+                        <h4>Ваша точка роста (честно и по делу):</h4>
+                        <p>${data.growth}</p>
+                    </div>
+                    <div class="result-item">
+                        <h4>Ваш личный ритуал изобилия:</h4>
+                        <p>${data.ritual}</p>
+                    </div>
+                    <div class="result-item">
+                        <h4>Ваша задача на этот год:</h4>
+                        <p>${data.task}</p>
+                    </div>
+                </div>
+                <p style="text-align:center; margin-top:20px; font-style:italic; color: var(--steel);">
+                    «Честная эстетика вашей жизни прямо пропорциональна вашему денежному потоку. Позвольте себе роскошь — и деньги полюбят вас».
+                </p>
+            `;
+            resultBlock.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+            alert("Ошибка: Архетип не найден для этого числа.");
+        }
+    }
+
+    window.onload = function() {
+        calculateArchetype();
+    };
+</script>
+
+</body>
+</html>
